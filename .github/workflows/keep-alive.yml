@@ -2,13 +2,17 @@ name: Keep Alive
 
 on:
   schedule:
-    - cron: '0 0 1 * *'  # Runs on the 1st of every month at midnight UTC
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   keep-alive:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Push empty commit to keep workflows alive
         run: |
